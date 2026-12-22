@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evening Ritual</title>
+<meta name="description" content="Evening Ritual — аксессуары для спокойного вечера: лампа, чайник, благовония, свеча, дневник и маска для сна.">
+<meta property="og:title" content="Evening Ritual — аксессуары для спокойного вечера">
+<meta property="og:description" content="Шесть вещей для вечера с 19:00 до 23:00.">
+<meta property="og:image" content="img/hero-21.webp">
+<meta name="theme-color" content="#2a0f18">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ysabeau-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#items">К предметам</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero">Evening Ritual</a>
+  <nav aria-label="Основная навигация">
+    <a href="#items">Предметы</a>
+    <a href="#plan">Собрать вечер</a>
+    <a href="#care">Уход</a>
+  </nav>
+  <button class="cart-open" id="cart-open" type="button">Корзина <span id="cart-count" aria-live="polite">0</span></button>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="Evening Ritual">
+    <div class="stage" id="stage">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/hero-19-m.webp"><img src="img/hero-19.webp" alt="Стол у стены: благовония, свеча, чайник с чашкой, маска для сна, дневник и лампа" fetchpriority="high"></picture>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="hero-text">
+      <h1>Погасите<br>верхний <span>свет</span></h1>
+      <p>Evening Ritual — аксессуары для спокойного вечера. Шесть вещей, чтобы день закончился вовремя.</p>
+    </div>
+    <div class="dial">
+      <p class="now"><output id="clock" for="hour">19:00</output><span id="clock-note">Солнце уходит со стены</span></p>
+      <label class="vh" for="hour">Время вечера</label>
+      <input id="hour" type="range" min="19" max="23" step="0.05" value="19" aria-valuetext="19:00">
+      <div class="ticks" aria-hidden="true"><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span></div>
+    </div>
+  </section>
+
+  <section class="items" id="items" aria-labelledby="items-h">
+    <div class="intro">
+      <h2 id="items-h">Вечер по часам</h2>
+      <p>У каждой вещи своё время. Можно взять одну и начать с неё, остальные подождут.</p>
+    </div>
+    <article class="item item-lamp" id="lamp" data-id="lamp" data-price="8900">
+      <img src="img/lamp.webp" width="1000" height="1250" alt="Лампа с молочным куполом и терракотовой ножкой у стены с последним солнцем">
+      <div class="about">
+        <p class="hour"><time>19:00</time></p>
+        <h3>Лампа «Тихий свет»</h3>
+        <p>Включите её раньше, чем стемнеет, и погасите верхний свет. Матовый купол рассеивает лампочку целиком: на стене остаётся мягкое пятно, глаза не щурятся.</p>
+        <dl><div><dt>Материал</dt><dd>глазурованная керамика, опаловое стекло, латунь</dd></div><div><dt>Размер</dt><dd>высота 39 см, купол 30 см</dd></div><div><dt>Лампочка</dt><dd>E14, лучше 2700 К или теплее</dd></div></dl>
+        <p class="buy"><span class="price">8&nbsp;900&nbsp;₽</span><button class="btn" type="button" data-add="lamp">В корзину</button></p>
+      </div>
+    </article>
+    <article class="item item-tea" id="tea" data-id="tea" data-price="4600">
+      <img src="img/tea.webp" width="1350" height="900" alt="Кремовый чайник в мелкий крап и чашка без ручки с чаем" loading="lazy">
+      <div class="about">
+        <p class="hour"><time>20:00</time></p>
+        <h3>Чайник и чашка</h3>
+        <p>На две неспешные чашки. К вечеру заварите то, что без кофеина: ромашку, мяту, ройбуш. Матовая глазурь с крапом тёплая на ощупь, чашку удобно держать двумя руками.</p>
+        <dl><div><dt>Материал</dt><dd>каменная керамика ручной лепки</dd></div><div><dt>Объём</dt><dd>чайник 700 мл, чашка 180 мл</dd></div><div><dt>В наборе</dt><dd>чайник, чашка, ситечко</dd></div></dl>
+        <p class="buy"><span class="price">4&nbsp;600&nbsp;₽</span><button class="btn" type="button" data-add="tea">В корзину</button></p>
+      </div>
+    </article>
+    <article class="item item-incense" id="incense" data-id="incense" data-price="1900">
+      <img src="img/incense.webp" width="1000" height="1250" alt="Тлеющая палочка благовоний в латунном шаре, дым поднимается вверх" loading="lazy">
+      <div class="about">
+        <p class="hour"><time>21:00</time></p>
+        <h3>Подставка и благовония</h3>
+        <p>Одна палочка тлеет около двадцати минут. Этого хватает, чтобы убрать со стола, отложить телефон и заметить, что день закончился.</p>
+        <dl><div><dt>Материал</dt><dd>керамическое блюдце, латунный шар</dd></div><div><dt>Аромат</dt><dd>сандал, кедр, немного ладана</dd></div><div><dt>В наборе</dt><dd>подставка и 20 палочек</dd></div></dl>
+        <p class="buy"><span class="price">1&nbsp;900&nbsp;₽</span><button class="btn" type="button" data-add="incense">В корзину</button></p>
+      </div>
+    </article>
+    <article class="item item-candle" id="candle" data-id="candle" data-price="2400">
+      <img src="img/candle.webp" width="1050" height="1050" alt="Горящая свеча в сливовом керамическом стакане" loading="lazy">
+      <div class="about">
+        <p class="hour"><time>22:00</time></p>
+        <h3>Свеча в керамике</h3>
+        <p>Для ванны, книги или разговора на кухне. Когда воск закончится, стакан останется: в нём хорошо живут карандаши и небольшие суккуленты.</p>
+        <dl><div><dt>Воск</dt><dd>соевый, хлопковый фитиль</dd></div><div><dt>Горит</dt><dd>около 40 часов</dd></div><div><dt>Аромат</dt><dd>инжир и чёрный чай, негромкий</dd></div></dl>
+        <p class="buy"><span class="price">2&nbsp;400&nbsp;₽</span><button class="btn" type="button" data-add="candle">В корзину</button></p>
+      </div>
+    </article>
+    <article class="item item-journal" id="journal" data-id="journal" data-price="1700">
+      <img src="img/journal.webp" width="1350" height="900" alt="Дневник в тёмной льняной обложке, сверху карандаш" loading="lazy">
+      <div class="about">
+        <p class="hour"><time>22:30</time></p>
+        <h3>Дневник на три строки</h3>
+        <p>Каждый вечер три строки: что было, за что спасибо, что можно оставить на завтра. На страницу уходит пять минут, книжки хватает на полгода.</p>
+        <dl><div><dt>Обложка</dt><dd>тёмный лён</dd></div><div><dt>Блок</dt><dd>192 страницы, 100 г/м², A5</dd></div><div><dt>В наборе</dt><dd>дневник и карандаш</dd></div></dl>
+        <p class="buy"><span class="price">1&nbsp;700&nbsp;₽</span><button class="btn" type="button" data-add="journal">В корзину</button></p>
+      </div>
+    </article>
+    <article class="item item-mask" id="mask" data-id="mask" data-price="2900">
+      <img src="img/mask.webp" width="1350" height="900" alt="Пудровая шёлковая маска для сна с вышитыми закрытыми глазами" loading="lazy">
+      <div class="about">
+        <p class="hour"><time>23:00</time></p>
+        <h3>Шёлковая маска для сна</h3>
+        <p>Последнее, что вы наденете сегодня. Мягкий наполнитель закрывает свет у переносицы, широкая резинка не тянет волосы.</p>
+        <dl><div><dt>Материал</dt><dd>шёлк снаружи и внутри</dd></div><div><dt>Размер</dt><dd>20 × 9 см, резинка регулируется</dd></div><div><dt>В наборе</dt><dd>маска и мешочек для поездок</dd></div></dl>
+        <p class="buy"><span class="price">2&nbsp;900&nbsp;₽</span><button class="btn" type="button" data-add="mask">В корзину</button></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="plan-h">
+    <div class="plan-head">
+      <h2 id="plan-h">Соберите свой вечер</h2>
+      <p>Скажите, во сколько хотите уснуть, и отметьте, что успеете. Мы посчитаем, когда начать.</p>
+      <div class="field"><label for="bed">Хочу уснуть в</label>
+        <select id="bed"><option>22:00</option><option>22:30</option><option selected>23:00</option><option>23:30</option><option>00:00</option><option>00:30</option><option>01:00</option></select></div>
+      <div class="presets" role="group" aria-label="Готовые варианты">
+        <button type="button" data-preset="lamp,journal,mask">25 минут</button>
+        <button type="button" data-preset="lamp,incense,candle,mask">Час</button>
+        <button type="button" data-preset="lamp,tea,incense,candle,journal,mask">Весь вечер</button>
+      </div>
+    </div>
+    <div class="plan-body">
+      <p class="start" aria-live="polite">Начните в <b id="start">21:20</b></p>
+      <ul id="steps"></ul>
+      <p class="plan-sum"><span id="plan-total"></span><button class="btn" type="button" id="plan-add">Добавить в корзину</button></p>
+    </div>
+  </section>
+
+  <section class="care" id="care" aria-labelledby="care-h">
+    <h2 id="care-h">Чтобы вещи жили долго</h2>
+    <dl>
+      <div><dt>Свеча</dt><dd>В первый раз дайте воску расплавиться до самых краёв, иначе фитиль утонет в колодце. Перед каждым розжигом подрезайте фитиль до 5 мм. Не оставляйте огонь без присмотра.</dd></div>
+      <div><dt>Благовония</dt><dd>Ставьте на негорючую поверхность подальше от штор и проветривайте комнату после. Если дома астма или птицы, дым лучше исключить.</dd></div>
+      <div><dt>Керамика</dt><dd>Ополаскивайте тёплой водой и сушите без крышки. Не лейте кипяток в чайник, который только что стоял на холоде: глазурь может треснуть.</dd></div>
+      <div><dt>Шёлк</dt><dd>Стирайте руками в воде до 30° со средством для деликатных тканей. Не выкручивайте, сушите в тени.</dd></div>
+      <div><dt>Лампа</dt><dd>Купол протирайте сухой мягкой тканью, когда он остыл. Чем теплее лампочка, тем спокойнее свет.</dd></div>
+      <div><dt>Лён</dt><dd>Пыль с обложки снимайте мягкой щёткой, пятна — чуть влажной салфеткой, без мыла.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <p class="wordmark">Evening Ritual</p>
+  <div class="foot">
+    <p>Аксессуары для спокойного вечера</p>
+    <nav aria-label="Навигация в подвале"><a href="#items">Предметы</a><a href="#plan">Собрать вечер</a><a href="#care">Уход</a></nav>
+    <p class="note">Цены, размеры и состав указаны для примера.</p>
+  </div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-h">
+  <div class="cart-in">
+    <div class="cart-head"><h2 id="cart-h">Корзина</h2><button type="button" class="link" id="cart-close">Закрыть</button></div>
+    <div id="cart-empty"><p>Пока пусто. Начните с лампы: с неё начинается вечер.</p><button type="button" class="btn" id="cart-go">К предметам</button></div>
+    <ul id="cart-list"></ul>
+    <form id="order">
+      <p class="total"><span>Итого</span><b id="cart-total"></b></p>
+      <label for="o-name">Как к вам обращаться</label><input id="o-name" name="name" autocomplete="name" required>
+      <label for="o-contact">Телефон или почта</label><input id="o-contact" name="contact" required>
+      <button class="btn wide" type="submit">Оформить заказ</button>
+    </form>
+    <div id="order-done" role="status" hidden></div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
