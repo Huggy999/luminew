@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Morning Ritual</title>
+<meta name="claude:search" content="Сайт-магазин Morning Ritual: кружка, ежедневник, песочные часы, свеча, ручка и поднос для утренних привычек. На странице можно собрать своё утро по минутам, положить вещи в корзину и оформить заказ. Лиловые, жёлтые и розовые поля, предметы в утреннем солнце. Интернет-магазин, лендинг.">
+<meta name="description" content="Кружка, ежедневник и аксессуары для утренних привычек. Соберите своё утро по минутам и закажите нужные вещи.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c3a8dd">
+<meta property="og:title" content="Morning Ritual">
+<meta property="og:description" content="Кружка, ежедневник и аксессуары для утренних привычек.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geologica-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Перейти к вещам</a>
+
+<header class="hero">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/hero-m.webp" width="960" height="1600">
+    <img src="img/hero.webp" width="2000" height="1200" fetchpriority="high" alt="Жёлтая кружка с кофе, красный ежедневник, свеча и песочные часы в пятне утреннего солнца">
+  </picture>
+  <nav aria-label="Основная навигация">
+    <a class="logo" href="#top">Morning Ritual</a>
+    <a href="#catalog">Вещи</a>
+    <a href="#ritual">Моё утро</a>
+    <a href="#planner">Ежедневник</a>
+    <a href="#questions">Вопросы</a>
+  </nav>
+  <div class="hero-text" id="top">
+    <h1>Вещи для<br>спокойного утра</h1>
+    <p>Кружка, ежедневник и четыре аксессуара, с которыми проще завести утренние привычки и не бросить их через неделю.</p>
+    <a class="btn" href="#catalog">Выбрать вещи</a>
+  </div>
+</header>
+
+<button class="cart-open" id="cart-open" type="button">Корзина <b id="cart-count">0</b></button>
+
+<main>
+<section class="catalog" id="catalog">
+  <h2>Шесть вещей на&nbsp;утренний стол</h2>
+  <!-- Цена товара хранится в одном месте: атрибут value у <data>. Текст внутри обновится сам. -->
+  <div class="goods">
+    <article class="item wide" data-id="mug">
+      <img src="img/mug.webp" width="1300" height="1040" loading="lazy" alt="Жёлтая керамическая кружка с тёмными крапинками и глиняным донышком">
+      <div><h3>Кружка</h3><data value="1900">1 900 ₽</data></div>
+      <p>Керамика, 350 мл. Жёлтая глазурь с крапинками, донышко оставлено глиняным.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+    <article class="item half" data-id="planner">
+      <img src="img/planner.webp" width="1100" height="1183" loading="lazy" alt="Красный ежедневник на резинке с тиснением «утро» и восходящим солнцем">
+      <div><h3>Ежедневник</h3><data value="2400">2 400 ₽</data></div>
+      <p>Тканевая обложка, резинка и ляссе. Разворот на каждый день, без дат.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+    <article class="item" data-id="hourglass">
+      <img src="img/hourglass.webp" width="800" height="1000" loading="lazy" alt="Песочные часы с красным песком в деревянной оправе">
+      <div><h3>Песочные часы</h3><data value="1600">1 600 ₽</data></div>
+      <p>Ровно пять минут, чтобы не считать их в телефоне.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+    <article class="item" data-id="candle">
+      <img src="img/candle.webp" width="800" height="1000" loading="lazy" alt="Горящая свеча в синем керамическом стакане">
+      <div><h3>Свеча</h3><data value="1500">1 500 ₽</data></div>
+      <p>В керамическом стакане. Для тёмных зимних подъёмов.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+    <article class="item" data-id="pen">
+      <img src="img/pen.webp" width="800" height="1000" loading="lazy" alt="Две тёмные ручки с латунными деталями">
+      <div><h3>Ручка</h3><data value="1800">1 800 ₽</data></div>
+      <p>Тёмный корпус, латунный наконечник. Цена за одну.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+    <article class="item" data-id="tray">
+      <img src="img/tray.webp" width="800" height="1000" loading="lazy" alt="Овальный красный поднос с бортиком">
+      <div><h3>Поднос</h3><data value="2600">2 600 ₽</data></div>
+      <p>Овальный, с бортиком. Всё утро переезжает с кухни за один раз.</p>
+      <button class="add" type="button">В корзину</button>
+    </article>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="ritual-head">
+    <h2>Соберите своё утро по&nbsp;минутам</h2>
+    <p>Отметьте, что хотите успевать. Мы посчитаем, когда вы освободитесь и какие вещи пригодятся.</p>
+    <div class="when">
+      <label for="wake">Встаю в</label>
+      <input id="wake" type="time" value="06:40" required>
+      <div class="presets" role="group" aria-label="Готовые варианты">
+        <button type="button" data-preset="short">Коротко</button>
+        <button type="button" data-preset="calm">Спокойно</button>
+        <button type="button" data-preset="long">Выходной</button>
+      </div>
+    </div>
+  </div>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <div class="ritual-body">
+    <ul class="steps" id="steps"></ul>
+    <aside aria-live="polite">
+      <p>Освобождаетесь в</p>
+      <output id="done" for="wake">7:05</output>
+      <p id="need"></p>
+      <button class="btn" id="add-ritual" type="button">Добавить в корзину</button>
+    </aside>
+  </div>
+</section>
+
+<section class="planner" id="planner">
+  <img src="img/open.webp" width="1600" height="1143" loading="lazy" alt="Открытый ежедневник: слева время подъёма, три дела, благодарность и вода, справа часы с 7:00 до 20:00">
+  <div>
+    <h2>Один день на&nbsp;одном развороте</h2>
+    <dl>
+      <dt>Слева</dt><dd>Во сколько встали, три дела на сегодня, за что спасибо и шесть стаканов воды.</dd>
+      <dt>Справа</dt><dd>Часы с 7:00 до 20:00. Дни недели напечатаны, даты нет: пропущенная неделя не оставит пустых страниц.</dd>
+    </dl>
+    <button class="btn" type="button" data-add="planner">Ежедневник в корзину</button>
+  </div>
+</section>
+
+<section class="set" id="set">
+  <div class="item" data-id="set">
+    <h2>Всё сразу, в&nbsp;одном наборе</h2>
+    <p>Кружка, ежедневник, песочные часы, свеча, ручка и поднос. Себе на новый год или тому, кто давно собирается вставать пораньше.</p>
+    <p class="price"><data value="9900">9 900 ₽</data> <s id="set-old"></s></p>
+    <h3 hidden>Набор из шести вещей</h3>
+    <button class="btn add" type="button">Набор в корзину</button>
+  </div>
+  <img src="img/set.webp" width="1600" height="1067" loading="lazy" alt="Поднос с кружкой, свечой и песочными часами, рядом ежедневник и ручка">
+</section>
+
+<section class="questions" id="questions">
+  <h2>Перед заказом</h2>
+  <div>
+    <details open><summary>Как проходит заказ?</summary><p>Соберите корзину и оставьте имя и контакт. Мы напишем, подтвердим наличие, посчитаем доставку до вас и пришлём ссылку на оплату.</p></details>
+    <details><summary>Можно начать ежедневник с середины года?</summary><p>Да. В нём напечатаны дни недели, но нет дат: начните с ближайшего понедельника в любом месяце.</p></details>
+    <details><summary>Можно купить вещи по отдельности?</summary><p>Да, любую. Набор выгоднее, если нужны все шесть.</p></details>
+    <details><summary>Соберёте в подарок?</summary><p>Напишите об этом в комментарии к заказу и добавьте пару слов для открытки.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="mark">Morning Ritual</p>
+  <p id="contacts" hidden></p>
+  <p>Цены и характеристики указаны для примера. Изображения товаров — 3D-визуализация.</p>
+</footer>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">Корзина</h2><button id="cart-close" type="button">Закрыть</button></div>
+  <div id="cart-empty"><p>Пока пусто. Начните с кружки: с неё начинается почти любое утро.</p><button class="btn" type="button" data-add="mug">Добавить кружку</button></div>
+  <div id="cart-full" hidden>
+    <ul id="lines"></ul>
+    <p class="total">Итого <b id="total"></b></p>
+    <form id="order">
+      <label for="o-name">Имя</label><input id="o-name" name="name" autocomplete="name" required>
+      <label for="o-contact">Телефон или почта</label><input id="o-contact" name="contact" required>
+      <label for="o-note">Город и комментарий</label><textarea id="o-note" name="note" rows="2"></textarea>
+      <button class="btn" type="submit">Оформить заказ</button>
+      <p id="order-error" role="alert"></p>
+    </form>
+  </div>
+  <div id="cart-result" hidden tabindex="-1"><h3 id="result-title"></h3><p id="result-text"></p><pre id="result-order"></pre><button class="btn" id="copy" type="button">Скопировать заказ</button></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
