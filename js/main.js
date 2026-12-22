@@ -13,7 +13,7 @@ const goods = Object.fromEntries($$('.item').map(a => [a.dataset.id, {
 /* ---------- вечер на первом экране ---------- */
 const HOURS = [19, 20, 21, 22, 23];
 const NOTES = ['Солнце уходит со стены', 'За окном синеет, горит лампа', 'Горит свеча, тлеют благовония', 'Лампа погасла, осталась свеча', 'Темно. Спокойной ночи'];
-const SPOTS = {hero:{lamp:[84.25,33.09],tea:[58.13,71.91],candle:[32.57,76.98],incense:[18.58,78.58],journal:[74.26,84.47],mask:[48,89]},mob:{lamp:[79,50],tea:[45,68],candle:[14,71],journal:[64,75],mask:[34,77]}};
+const SPOTS = {hero: {lamp: [78.67, 38.97], tea: [56.22, 72.35], candle: [34.21, 76.71], incense: [22.19, 78.09], journal: [70.04, 83.17], mask: [47.34, 88.34]}, mob: {lamp: [79.47, 54.46], tea: [45.3, 71.66], candle: [11.81, 73.98], journal: [64.83, 77.75], mask: [29.86, 80.65]}};
 const stage = $('#stage'), range = $('#hour'), clock = $('#clock'), note = $('#clock-note');
 const layers = [$('picture', stage)];
 for (const h of HOURS.slice(1)) {
@@ -31,10 +31,16 @@ range.addEventListener('input', () => { touched = true; showHour(+range.value); 
 showHour(+range.value);
 
 const portrait = matchMedia('(max-aspect-ratio: 1/1)');
-const placeDots = () => $('#dots').replaceChildren(...Object.entries(SPOTS[portrait.matches ? 'mob' : 'hero'])
-  .filter(([, [x]]) => x > 3 && x < 97)
-  .map(([id, [x, y]]) => { const a = el('a', { href: '#' + id }, el('span', { textContent: goods[id].name })); a.style.cssText = `left:${x}%;top:${y}%`; return a; }));
-placeDots(); portrait.addEventListener('change', placeDots);
+const placeDots = () => {
+  const dots = $('#dots'), right = $('#hero').getBoundingClientRect().right, dial = $('.dial').getBoundingClientRect().top;
+  dots.replaceChildren(...Object.entries(SPOTS[portrait.matches ? 'mob' : 'hero']).map(([id, [x, y]]) => {
+    const a = el('a', { href: '#' + id }, el('span', { textContent: goods[id].name }));
+    a.style.cssText = `left:${x}%;top:${y}%`; return a;
+  }));
+  // Точки за краем экрана или под ползунком не показываем
+  for (const a of $$('a', dots)) { const r = a.getBoundingClientRect(); a.hidden = r.left < 0 || r.right > right || r.bottom - 12 > dial; }
+};
+placeDots(); addEventListener('resize', placeDots); document.fonts?.ready.then(placeDots);
 
 // Один раз при загрузке вечер сам доходит до девяти
 Promise.all(layers.slice(0, 3).map(p => $('img', p).decode().catch(() => {}))).then(() => {

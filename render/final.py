@@ -1,5 +1,6 @@
 exec(open('scene.py').read())
 setup(56); S.cycles.adaptive_threshold=.035
+import os; os.makedirs('out',exist_ok=True)
 part=sys.argv[1]
 if part=='products':
     S.view_settings.exposure=.35

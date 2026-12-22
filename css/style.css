@@ -50,10 +50,10 @@ h3{font-weight:400;font-size:clamp(1.75rem,2.5vw,2.25rem);line-height:1.12;lette
 .stage{--ar:1.777;position:absolute;bottom:0;left:50%;width:max(100%,calc(var(--h)*var(--ar)));aspect-ratio:var(--ar);transform:translateX(-50%)}
 .stage picture,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage picture+picture{opacity:0}
-.hero::before{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:1;background:linear-gradient(#2a0f18aa,#2a0f1800);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 90% at 8% 22%,#2a0f1899,#2a0f1800),linear-gradient(#2a0f1880,#2a0f1800 22%);pointer-events:none}
 .hero-text{position:absolute;z-index:2;left:var(--gut);top:clamp(80px,11.5vh,140px);pointer-events:none}
 h1{font-weight:300;font-size:clamp(3.6rem,min(9vw,17vh),9.5rem);line-height:.9;letter-spacing:-.04em;margin-left:-.05em}
-.hero-text p{max-width:25em;margin-top:24px;font-size:clamp(1.06rem,1.4vw,1.3rem);line-height:1.42}
+.hero-text p{max-width:25em;margin-top:clamp(28px,3vw,48px);font-size:clamp(1.06rem,1.4vw,1.3rem);line-height:1.42}
 .dots a{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;text-decoration:none}
 .dots a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--light);box-shadow:0 0 0 5px #fbe8d840;transition:transform .15s,background-color .15s}
 .dots span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding:6px 14px;background:var(--light);color:var(--ink);font-size:16px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
@@ -192,10 +192,15 @@ form input{width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:1px s
 }
 @media(max-aspect-ratio:1/1){
   .stage{--ar:.6}
-  .hero::before{height:55%}
-  h1{font-size:clamp(3.6rem,19vw,9rem)}
+  .hero::before{background:linear-gradient(#2a0f18a6 28%,#2a0f1800 56%),linear-gradient(0deg,#1d0c17e0 110px,#1d0c1700 230px)}
+  h1{font-size:clamp(3.2rem,min(19vw,11.5vh),9rem)}
+
   h1 span{display:block}
-  .hero-text p{max-width:20em}
+  .hero-text p{max-width:min(20em,86vw);margin-top:16px}
+}
+@media(max-width:480px) and (max-height:700px){
+  .hero-text p{max-width:12.5em}
+  .hero::before{background:linear-gradient(#2a0f18b3 46%,#2a0f1800 74%),linear-gradient(0deg,#1d0c17e0 110px,#1d0c1700 230px)}
 }
 @media(max-width:700px){
   .top nav{display:none}
