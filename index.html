@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Small Apartment</title>
+<meta name="claude:search" content="Сайт магазина органайзеров для небольших квартир Small Apartment. Посетитель вводит размеры свободного места, видит в масштабе, что туда войдёт, смотрит каталог и собирает заказ в корзине. На первом экране розовая квартира в разрезе с красными органайзерами. Интернет-магазин, лендинг, organizer store.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Органайзеры для небольших квартир: тележки в щель, ящики под кровать, полки над стиральной машиной. Подбор по размеру свободного места.">
+<meta property="og:title" content="Small Apartment: органайзеры для небольших квартир">
+<meta property="og:description" content="Введите размеры ниши и посмотрите, что туда войдёт.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Small Apartment</a>
+  <nav aria-label="Разделы">
+    <a href="#podbor">Подбор по размеру</a>
+    <a href="#katalog">Каталог</a>
+    <a href="#zamer">Как измерить</a>
+  </nav>
+  <button type="button" id="cart-open">Корзина <span id="count">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="lead">
+      <h1>Органайзеры для щелей, ниш и пустот маленькой квартиры</h1>
+      <div>
+        <p>Всё красное на рисунке можно купить. Нажмите на предмет или введите размеры свободного места: покажем, что туда войдёт.</p>
+        <div class="row"><a class="btn" href="#podbor">Подобрать по размеру</a><a class="link" href="#katalog">Весь каталог</a></div>
+      </div>
+    </div>
+    <div id="flat" class="scroll" tabindex="0" role="region" aria-label="Рисунок квартиры"></div>
+  </section>
+
+  <section id="podbor" class="fit">
+    <div id="niche"></div>
+    <div class="panel">
+      <h2>Что войдёт в ваше место</h2>
+      <div id="places" class="chips" role="group" aria-label="Где свободное место"></div>
+      <div class="dims">
+        <label for="nw">Ширина, см</label><input id="rw" type="range" min="5" max="250" aria-label="Ширина ползунком"><input id="nw" type="number" inputmode="numeric" min="5" max="250">
+        <label for="nd">Глубина, см</label><input id="rd" type="range" min="5" max="200" aria-label="Глубина ползунком"><input id="nd" type="number" inputmode="numeric" min="5" max="200">
+        <label for="nh">Высота, см</label><input id="rh" type="range" min="5" max="270" aria-label="Высота ползунком"><input id="nh" type="number" inputmode="numeric" min="5" max="270">
+      </div>
+      <p id="say" aria-live="polite"></p>
+      <ul id="matches"></ul>
+    </div>
+  </section>
+
+  <section id="katalog" class="band">
+    <div class="head">
+      <h2>Каталог</h2>
+      <div id="rooms" class="chips" role="group" aria-label="Комната"></div>
+      <label class="sort" for="sort">Сначала <select id="sort"><option value="default">по порядку</option><option value="thin">самые тонкие</option><option value="cheap">дешевле</option><option value="dear">дороже</option></select></label>
+    </div>
+    <ul id="grid"></ul>
+    <p class="fine">Размеры на рисунках в сантиметрах. Товары, характеристики и цены приведены для примера.</p>
+  </section>
+
+  <section class="voids">
+    <div class="band">
+      <div>
+        <h2>1146 литров, о которых все забывают</h2>
+        <p>Столько вмещают пять типовых пустот квартиры. Это больше трёх холодильников по 350 литров.</p>
+      </div>
+      <ul id="voids"></ul>
+    </div>
+  </section>
+
+  <section id="zamer" class="band how">
+    <div>
+      <h2>Как измерить, чтобы вошло</h2>
+      <ol>
+        <li><b>Меряйте в трёх точках.</b> Стены редко бывают ровными: проверьте ширину внизу, посередине и вверху и возьмите наименьшую.</li>
+        <li><b>Вычтите плинтус.</b> Он забирает 1–2 см у пола. Розетки и трубы тоже считаются.</li>
+        <li><b>Оставьте 1 см запаса.</b> Тому, что выдвигается, нужен зазор с каждой стороны по полсантиметра.</li>
+        <li><b>Проверьте ход двери.</b> Для карманов на дверь измерьте расстояние от неё до ближайшей мебели, когда дверь открыта.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Вопросы</h2>
+      <details open><summary>Нужно ли сверлить стены?</summary><p>Только для тонкой обувницы: её притягивают к стене, чтобы не опрокинулась. Остальное стоит, висит или катится само.</p></details>
+      <details><summary>Можно ли поставить тележку вплотную к холодильнику?</summary><p>Проверьте инструкцию к холодильнику: многим моделям нужен зазор по бокам для охлаждения. Тележка на колёсах, её легко отодвинуть.</p></details>
+      <details><summary>Подойдёт ли стеллаж к моей стиральной машине?</summary><p>Между ножками 62 см, до нижней полки 95 см. Обычная машина шириной 60 см и высотой 85 см проходит. С вертикальной загрузкой проверьте, хватит ли высоты для открытой крышки.</p></details>
+      <details><summary>Как оформить заказ?</summary><p>Добавьте товары в корзину и заполните имя, телефон и адрес. Сайт соберёт текст заказа, который останется отправить.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="band">
+    <p class="logo">Small Apartment</p>
+    <nav aria-label="Разделы внизу"><a href="#podbor">Подбор по размеру</a><a href="#katalog">Каталог</a><a href="#zamer">Как измерить</a></nav>
+    <div id="contacts"></div>
+  </div>
+</footer>
+
+<dialog id="item" aria-labelledby="item-name"><button type="button" class="x" data-close aria-label="Закрыть">×</button><div id="item-body"></div></dialog>
+
+<dialog id="bag" aria-labelledby="bag-name">
+  <button type="button" class="x" data-close aria-label="Закрыть">×</button>
+  <h2 id="bag-name">Корзина</h2>
+  <p id="empty">Пока пусто. Начните с подбора по размеру или откройте каталог.</p>
+  <ul id="lines"></ul>
+  <form id="order">
+    <p class="sum">Итого <b id="total"></b></p>
+    <label for="fio">Имя</label><input id="fio" name="fio" autocomplete="name" required>
+    <label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" required>
+    <fieldset><legend>Доставка</legend>
+      <label><input type="radio" id="way1" name="way" value="курьер" checked> Курьер</label>
+      <label><input type="radio" id="way2" name="way" value="пункт выдачи"> Пункт выдачи</label>
+    </fieldset>
+    <label for="addr">Город и адрес</label><input id="addr" name="addr" autocomplete="street-address" required>
+    <label for="note">Комментарий, если нужен</label><textarea id="note" name="note" rows="2"></textarea>
+    <button class="btn">Собрать заказ</button>
+  </form>
+  <div id="done" hidden>
+    <h3 tabindex="-1">Проверьте заказ</h3>
+    <p id="done-text"></p>
+    <label for="order-text">Текст заказа</label><textarea id="order-text" rows="10" readonly></textarea>
+    <div class="row"><span id="send"></span><button type="button" class="btn" id="copy">Скопировать текст</button><button type="button" class="link" id="back">Изменить данные</button></div>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
