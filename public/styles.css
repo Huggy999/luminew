@@ -90,7 +90,7 @@ legend{font-size:.92rem;color:var(--soft);margin-bottom:8px;padding:0}
 dt{font-weight:550}.terms dd{margin-top:6px}
 
 /* внутри */
-.inside{background:var(--lilac)}
+.inside{background:#c8b0d0}
 .inside>img{width:100%;height:clamp(300px,46vw,720px);object-fit:cover;object-position:50% 62%}
 .inside-grid{display:grid;grid-template-columns:4fr 4fr 4fr;gap:40px clamp(24px,4vw,64px);padding-block:clamp(40px,5vw,72px) clamp(64px,8vw,120px)}
 .inside .note{grid-column:2/-1;color:var(--ink)}
