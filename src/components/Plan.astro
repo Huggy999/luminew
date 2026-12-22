@@ -1,0 +1,9 @@
+---
+import { rub } from '../data/site.js';
+const { price } = Astro.props;
+---
+<fieldset class="plan"><legend>Как часто привозить</legend>
+  <label><input type="radio" name="plan" id="plan28" value="28" checked><span><b>Каждые 28 дней</b><small>Без перерыва</small></span><span class="pr"><b data-p="first">{rub(price.first)}</b><small>дальше <span data-p="refill">{rub(price.refill)}</span></small></span></label>
+  <label><input type="radio" name="plan" id="plan56" value="56"><span><b>Раз в 56 дней</b><small>Месяц приём, месяц перерыв</small></span><span class="pr"><b data-p="first">{rub(price.first)}</b><small>дальше <span data-p="refill">{rub(price.refill)}</span></small></span></label>
+  <label><input type="radio" name="plan" id="planOnce" value="once"><span><b>Один раз</b><small>Кейс и одна кассета</small></span><span class="pr"><b data-p="once">{rub(price.once)}</b><small>без пополнения</small></span></label>
+</fieldset>

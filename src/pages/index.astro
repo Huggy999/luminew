@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Tray from '../components/Tray.astro';
+import Dose from '../components/Dose.astro';
+import { kits, checks, faq, cycle, rub, site } from '../data/site.js';
+const cta = site.salesOpen ? 'Собрать заказ' : 'Записаться на старт';
+---
+<Base title="Luminew — наборы БАД на 28 дней с пополнением"
+  description="Наборы биологически активных добавок на 28 дней: алюминиевый кейс остаётся у вас, порции приезжают сменной кассетой. Не является лекарственным средством."
+  search="Сайт Luminew: премиальные наборы биологически активных добавок на 28 дней с регулярным пополнением. Можно посмотреть три набора, прокрутить дни на интерактивной кассете, проверить ограничения и оставить заявку. Сиреневый фон, жёлтые и баклажановые стеклянные колбы в алюминиевом кейсе."
+  current="index">
+  <section class="hero">
+    <picture>
+      <source media="(max-width: 800px)" srcset="./img/herom.webp" width="1000" height="1000">
+      <img src="./img/hero.webp" width="2400" height="1350" alt="Открытый алюминиевый кейс Luminew с прозрачными жёлтыми колбами, в каждой по две капсулы. Две ячейки уже пустые." fetchpriority="high">
+    </picture>
+    <div class="hero-text">
+      <h1>Кейс остаётся. Порции приезжают.</h1>
+      <p>Наборы биологически активных добавок на 28 дней. Одна колба на один приём, а когда кассета заканчивается, приходит следующая.</p>
+      <p class="acts"><a class="btn" href="#nabory">Выбрать набор</a><a class="link" href="#popolnenie">Как устроено пополнение</a></p>
+    </div>
+  </section>
+  <p class="warn band wrap">Биологически активная добавка. Не является лекарственным средством.</p>
+
+  <section id="nabory" class="kits" aria-labelledby="h-kits">
+    <div class="wrap kits-head">
+      <h2 id="h-kits">Три набора. Названы по времени приёма</h2>
+      <p>По названию понятно, когда открывать колбу. Эффекта в названии нет намеренно.</p>
+    </div>
+    <div class="panels">
+      {kits.map((k) => (
+        <a class:list={['panel', k.tone]} href={`./${k.slug}.html`}>
+          <picture>{k.tone === 'both' && <source media="(min-width: 801px)" srcset="./img/k_24w.webp" width="2000" height="960">}<img src={`./img/${k.img}.webp`} width="1280" height="960" alt="" loading="lazy"></picture>
+          <span class="p-top"><strong>{k.name}</strong><span>{k.line}</span></span>
+          <span class="p-bot"><span>{k.count}</span><span>{rub(k.price.first)}, дальше {rub(k.price.refill)}</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="popolnenie" class="refill wrap" aria-labelledby="h-ref">
+    <div class="refill-head">
+      <h2 id="h-ref">Прокрутите восемь недель вперёд</h2>
+      <p>Двигайте ползунок и смотрите, как пустеет кассета, когда придёт напоминание и что будет, если пополнение пропустить.</p>
+    </div>
+    <div class="sim">
+      <Tray />
+      <div class="sim-side">
+        <p class="sim-day"><b id="simDay">День 12</b><span id="simDate"></span></p>
+        <p id="simText" aria-live="polite">Осталось 17 порций. Делать ничего не нужно.</p>
+        <fieldset class="seg"><legend>Набор</legend>
+          <label><input type="radio" name="tone" id="toneDay" value="day" checked><span>До полудня</span></label>
+          <label><input type="radio" name="tone" id="toneEve" value="eve"><span>После заката</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Следующая кассета</legend>
+          <label><input type="radio" name="skip" id="skipNo" value="no" checked><span>Привезти</span></label>
+          <label><input type="radio" name="skip" id="skipYes" value="yes"><span>Пропустить</span></label>
+        </fieldset>
+      </div>
+      <div class="scrub">
+        <label for="dayRange">День с начала приёма</label>
+        <input type="range" id="dayRange" min="1" max="56" value="12" step="1">
+        <div class="marks" aria-hidden="true">
+          <button type="button" tabindex="-1" data-day="1" style="--d:1"><b>1</b><span>первая колба</span></button>
+          <button type="button" tabindex="-1" data-day={cycle.remind} style={`--d:${cycle.remind}`}><b>{cycle.remind}</b><span>напоминание</span></button>
+          <button type="button" tabindex="-1" data-day="29" style="--d:29"><b>29</b><span>новая кассета</span></button>
+          <button type="button" tabindex="-1" data-day="49" style="--d:49"><b>49</b><span>напоминание</span></button>
+        </div>
+      </div>
+    </div>
+    <dl class="terms">
+      <div><dt>За {cycle.charge - cycle.remind} дня до списания</dt><dd>Пишем точную сумму, дату и состав посылки. Молчаливых продлений нет.</dd></div>
+      <div><dt>До {cycle.lastChange}-го дня</dt><dd>Можно сдвинуть доставку, пропустить её, сменить набор или отказаться.</dd></div>
+      <div><dt>После отказа</dt><dd>Удаляем данные карты. Новых списаний не будет, кейс возвращать не нужно.</dd></div>
+    </dl>
+  </section>
+
+  <section class="inside" aria-labelledby="h-in">
+    <img src="./img/macro.webp" width="1800" height="1100" loading="lazy" alt="Жёлтые и баклажановые стеклянные колбы крупно, внутри видны капсулы.">
+    <div class="wrap inside-grid">
+      <h2 id="h-in">Что внутри колбы</h2>
+      <div><h3>До полудня</h3><Dose items={kits[0].parts[0].items} /></div>
+      <div><h3>После заката</h3><Dose items={kits[1].parts[0].items} /></div>
+      <p class="note">Это проектный состав: окончательный утвердит государственная регистрация. <a href="./sostav.html">Каждое вещество и ограничения</a></p>
+    </div>
+  </section>
+
+  <section class="check wrap" aria-labelledby="h-ch">
+    <div>
+      <h2 id="h-ch">Сначала проверьте, можно ли вам</h2>
+      <p>Отметьте всё, что к вам относится. Ответы остаются в браузере, мы их не получаем и не храним.</p>
+      <form id="checkForm">
+        {checks.map((c) => <label class="tick"><input type="checkbox" id={'c-' + c.id} data-day={c.day} data-eve={c.eve}><span>{c.label}</span></label>)}
+      </form>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      {kits.map((k) => <p data-kit={k.tone} data-v="ok"><strong>{k.name}</strong><span>Ограничений из списка нет</span></p>)}
+      <small>Это не медицинская консультация. Список короткий и не заменяет разговор с врачом.</small>
+    </div>
+  </section>
+
+  <section class="law" aria-labelledby="h-law">
+    <div class="wrap law-grid">
+      <h2 id="h-law">Добавка — это еда, а не лечение. Поэтому сайт написан так</h2>
+      <ul>
+        <li><b>Нет историй «мне помогло».</b> Отзывы об эффекте добавки выглядят как обещание, а проверить их нельзя.</li>
+        <li><b>Нет слов «лечит» и «улучшает».</b> Реклама добавок не должна создавать впечатление, что это лекарство.</li>
+        <li><b>Регистрация не подаётся как преимущество.</b> Она обязательна для всех, поэтому лежит в документах, а не на первом экране.</li>
+        <li><b>Предупреждение набрано крупно.</b> Его должны прочитать, а не найти.</li>
+      </ul>
+      <a class="link" href="./dokumenty.html">Документы и правила целиком</a>
+    </div>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="h-faq">
+    <h2 id="h-faq">Вопросы</h2>
+    <div>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+
+  <section class="last wrap">
+    <h2>{site.salesOpen ? 'Соберите первый набор' : 'Продажи откроются после государственной регистрации'}</h2>
+    <p>{site.salesOpen ? 'Выберите набор и частоту пополнения.' : 'Оставьте почту и набор, который вам интересен. Денег сейчас не берём.'}</p>
+    <a class="btn" href="./zakaz.html">{cta}</a>
+  </section>
+  <script slot="data" type="application/json" id="cycle" set:html={JSON.stringify(cycle)}></script>
+</Base>

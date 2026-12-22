@@ -1,0 +1,11 @@
+---
+// Кассета 7×4. Два рендера одним кадром: пустой лежит фоном, полный разрезан на 28 окон.
+const W = 17, H = 9.95, P = 2.35, M = 0.47; // чуть больше поля 0.275: тени падают вправо и вниз и должны попасть в своё окно
+const cells = Array.from({ length: 28 }, (_, i) => {
+  const c = i % 7, r = Math.floor(i / 7), x = M + c * P, y = M + r * P;
+  return `left:${(x / W) * 100}%;top:${(y / H) * 100}%;background-position:${(x / (W - P)) * 100}% ${(y / (H - P)) * 100}%;--c:${c}`;
+});
+---
+<div class="tray" id="tray" data-tone="day" role="img" aria-label="Кассета на 28 колб">
+  {cells.map((s) => <i style={s}></i>)}
+</div>

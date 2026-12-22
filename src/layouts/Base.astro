@@ -1,0 +1,52 @@
+---
+import { site, kits } from '../data/site.js';
+const { title, description, search, current = '' } = Astro.props;
+const nav = [['index.html#nabory', 'Наборы'], ['index.html#popolnenie', 'Пополнение'], ['sostav.html', 'Состав'], ['dokumenty.html', 'Документы']];
+const s = site.seller;
+const cta = site.salesOpen ? 'Собрать заказ' : 'Записаться на старт';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{title}</title>
+  {search && <meta name="claude:search" content={search}>}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#d6bfdf">
+  <link rel="icon" href="./img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class={current}>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top wrap">
+    <a class="logo" href="./index.html" aria-label="Luminew, на главную">Luminew</a>
+    <nav aria-label="Основное меню">{nav.map(([h, t]) => <a href={'./' + h} aria-current={h === current + '.html' ? 'page' : undefined}>{t}</a>)}</nav>
+    <a class="btn small" href="./zakaz.html">{cta}</a>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <p class="warn wrap">Биологически активная добавка. Не является лекарственным средством.</p>
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="./index.html">Luminew</a>
+        <p>Перед применением проконсультируйтесь со специалистом. Не принимать лицам младше 18 лет, беременным и кормящим.</p>
+      </div>
+      <nav aria-label="Наборы">{kits.map((k) => <a href={`./${k.slug}.html`}>{k.name}</a>)}</nav>
+      <nav aria-label="Разделы"><a href="./sostav.html">Состав и ограничения</a><a href="./dokumenty.html">Документы и правила</a><a href="./zakaz.html">{cta}</a></nav>
+      <div class="seller">
+        {s.name
+          ? <p>{s.name}<br>ОГРН {s.ogrn}, ИНН {s.inn}<br>{s.address}<br>{s.email}{s.phone && <><br>{s.phone}</>}</p>
+          : <p>Продажи ещё не открыты. Реквизиты продавца, адрес для претензий и контакты появятся здесь до первого заказа.</p>}
+      </div>
+    </div>
+  </footer>
+  <script type="application/json" id="kits" set:html={JSON.stringify(kits.map(({ slug, name, tone, price }) => ({ slug, name, tone, price })))}></script>
+  <slot name="data" />
+  <script is:inline src="./app.js"></script>
+</body>
+</html>

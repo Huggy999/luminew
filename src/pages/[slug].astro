@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Dose from '../components/Dose.astro';
+import Plan from '../components/Plan.astro';
+import { kits, checks, site } from '../data/site.js';
+export const getStaticPaths = () => kits.map((k) => ({ params: { slug: k.slug }, props: { k } }));
+const { k } = Astro.props;
+const worst = (c) => k.tone === 'both' ? ([c.day, c.eve].includes('no') ? 'no' : 'ask') : c[k.tone];
+const no = checks.filter((c) => worst(c) === 'no'), ask = checks.filter((c) => worst(c) === 'ask');
+const label = [
+  ['В наборе', k.count], ['Порция', k.portion], ['Как принимать', k.take], ['Продолжительность', '28 дней. Повторный приём обсудите с врачом.'],
+  ['Хранение', 'В сухом месте при температуре не выше 25 °C, недоступном для детей.'],
+  ['Регистрация', 'Номер свидетельства появится после государственной регистрации.'], ['Изготовитель', 'Будет указан вместе с номером свидетельства.'],
+];
+---
+<Base title={`Набор «${k.name}» — Luminew`} description={`${k.lead} БАД, не является лекарственным средством.`} current={k.slug}>
+  <section class:list={['product', k.tone]}>
+    <picture>{k.tone === 'both' && <source media="(min-width: 801px)" srcset="./img/k_24w.webp" width="2000" height="960">}<img src={`./img/${k.img}.webp`} width="1280" height="960" alt={`Набор «${k.name}»: колбы в алюминиевой кассете`} fetchpriority="high"></picture>
+    <div class="product-text"><h1>{k.name}</h1><p>{k.lead}</p></div>
+  </section>
+  <p class="warn band wrap">Биологически активная добавка. Не является лекарственным средством.</p>
+  <section class="buy wrap">
+    <div class="buy-dose">
+      <h2>Состав порции</h2>
+      {k.parts.map((p) => <div>{k.parts.length > 1 && <h3>{p.title}</h3>}<Dose items={p.items} /></div>)}
+      <p class="note">Проектный состав. Проценты посчитаны от средней суточной потребности взрослого по ТР ТС 022/2011. <a href="./sostav.html">Подробно о веществах</a></p>
+    </div>
+    <form class="buy-form" id="buyForm" data-kit={k.slug}>
+      <Plan price={k.price} />
+      <button class="btn wide" type="submit">{site.salesOpen ? 'Перейти к оформлению' : 'Записаться на старт'}</button>
+      <p class="note">{site.salesOpen ? 'Отказаться от пополнения можно в любой момент.' : 'Цены предварительные. Сейчас ничего не списываем.'}</p>
+    </form>
+  </section>
+  <section class="limits">
+    <div class="wrap limits-grid">
+      <div><h2>Не подходит</h2><ul>{no.map((c) => <li>{c.label}</li>)}</ul></div>
+      <div><h2>Сначала к врачу</h2><ul>{ask.map((c) => <li>{c.label}</li>)}</ul></div>
+    </div>
+  </section>
+  <section class="wrap label"><h2>Как на упаковке</h2><dl>{label.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+  <nav class="wrap others" aria-label="Другие наборы">{kits.filter((x) => x !== k).map((x) => <a href={`./${x.slug}.html`}><strong>{x.name}</strong><span>{x.line}</span></a>)}</nav>
+</Base>

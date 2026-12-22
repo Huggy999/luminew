@@ -1,0 +1,12 @@
+---
+import { substances } from '../data/site.js';
+const { items } = Astro.props;
+---
+<ul class="dose">
+  {items.map((i) => (
+    <li>
+      <span class="n">{i.amount}<small>&nbsp;{i.unit}</small></span>
+      <span class="t">{substances[i.id].name}{i.share && <em>{i.share}% суточной потребности</em>}</span>
+    </li>
+  ))}
+</ul>

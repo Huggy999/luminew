@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { substances, kits } from '../data/site.js';
+const [d, e] = kits;
+const rows = Object.entries(substances).map(([id, s]) => ({ ...s, day: d.parts[0].items.find((i) => i.id === id), eve: e.parts[0].items.find((i) => i.id === id) }));
+---
+<Base title="Состав и ограничения — Luminew" description="Семь веществ в наборах Luminew: сколько в порции, откуда они и с чем их не стоит сочетать." current="sostav">
+  <header class="page wrap"><h1>Семь веществ, ни одной «запатентованной смеси»</h1><p>Количество каждого вещества указано отдельно. Состав проектный: окончательный будет в свидетельстве о регистрации.</p></header>
+  <section class="wrap subs">
+    {rows.map((r) => (
+      <article>
+        <h2>{r.name}</h2>
+        <div class="amt">
+          {r.day && <p class="day"><b>{r.day.amount} {r.day.unit}</b><span>До полудня</span></p>}
+          {r.eve && <p class="eve"><b>{r.eve.amount} {r.eve.unit}</b><span>После заката</span></p>}
+        </div>
+        <p>{r.what}</p>
+        <p class="care"><b>Осторожно.</b> {r.care}</p>
+      </article>
+    ))}
+  </section>
+  <p class="warn band wrap">Биологически активная добавка. Не является лекарственным средством.</p>
+  <section class="wrap label"><h2>Чего в наборах нет</h2><dl>
+    <div><dt>Рецептурных веществ</dt><dd>Пирацетам, фенилпирацетам, модафинил и подобные им — это лекарства или вещества под контролем. В добавках им не место.</dd></div>
+    <div><dt>Мелатонина и 5-HTP</dt><dd>Они чаще взаимодействуют с лекарствами. Решение о них должен принимать врач.</dd></div>
+    <div><dt>Экстрактов без точной дозы</dt><dd>Если количество действующего вещества нельзя назвать в миллиграммах, мы его не добавляем.</dd></div>
+  </dl></section>
+</Base>

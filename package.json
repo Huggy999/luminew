@@ -1,0 +1,21 @@
+{
+  "name": "luminew",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Huggy999/luminew.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Huggy999/luminew/issues"
+  },
+  "homepage": "https://github.com/Huggy999/luminew#readme",
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "type": "module"
+}

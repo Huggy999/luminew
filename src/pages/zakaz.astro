@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Plan from '../components/Plan.astro';
+import { kits, site } from '../data/site.js';
+const open = site.salesOpen;
+---
+<Base title={open ? 'Оформление — Luminew' : 'Запись на старт — Luminew'} description="Выберите набор и частоту пополнения." current="zakaz">
+  <header class="page wrap"><h1>{open ? 'Оформление' : 'Запись на старт'}</h1><p>{open ? 'Проверьте набор и частоту. Следующее списание будет только после напоминания.' : 'Продажи откроются после государственной регистрации. Напишем один раз, когда можно будет заказать.'}</p></header>
+  <form class="wrap order" id="orderForm" data-endpoint={site.orderEndpoint ?? ''} novalidate>
+    <div class="order-main">
+      <fieldset class="pick"><legend>Набор</legend>
+        {kits.map((k, i) => <label class={k.tone}><input type="radio" name="kit" id={'kit-' + k.slug} value={k.slug} checked={i === 0}><img src={`./img/${k.img}.webp`} width="1280" height="960" alt=""><span>{k.name}</span></label>)}
+      </fieldset>
+      <Plan price={kits[0].price} />
+      <div class="field"><label for="email">Электронная почта</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="emailErr"><p class="err" id="emailErr" hidden>Проверьте адрес: нужен вид name@example.ru</p></div>
+      <div class="agree">
+        <label class="tick"><input type="checkbox" id="adult" required><span>Мне есть 18 лет, ограничения набора мне известны</span></label>
+        <label class="tick"><input type="checkbox" id="pd" required><span>Даю согласие на обработку адреса почты, чтобы получить {open ? 'информацию о заказе' : 'письмо о старте'}{site.privacyUrl && <>. <a href={site.privacyUrl}>Политика</a></>}</span></label>
+        {open && <label class="tick" id="autoWrap"><input type="checkbox" id="auto"><span>Разрешаю списывать стоимость каждой следующей кассеты до моего отказа</span></label>}
+        <p class="err" id="agreeErr" hidden>Чтобы продолжить, отметьте все пункты выше</p>
+      </div>
+    </div>
+    <aside class="sum" aria-live="polite">
+      <h2 id="sKit">До полудня</h2>
+      <dl><div><dt>Первый набор</dt><dd id="sFirst"></dd></div><div id="sNextRow"><dt>Каждая следующая кассета</dt><dd id="sRefill"></dd></div><div id="sEveryRow"><dt>Пополнение</dt><dd id="sEvery"></dd></div><div class="tot"><dt>Сейчас к оплате</dt><dd id="sNow" data-open={String(open)}></dd></div></dl>
+      <button class="btn wide" type="submit">{open ? 'Подтвердить заказ' : 'Записаться'}</button>
+      <p class="note">БАД. Не является лекарственным средством.</p>
+    </aside>
+  </form>
+  <section class="wrap done" id="done" hidden tabindex="-1"><h2 id="doneTitle"></h2><p id="doneText"></p><a class="btn" href="./index.html">На главную</a></section>
+</Base>
