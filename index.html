@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru" data-color="cherry">
+<head>
+<meta charset="utf-8">
+<title>Desk Reset</title>
+<meta name="claude:search" content="Сайт Desk Reset: эстетичные комплекты для организации рабочего места. На главном экране стол с видом сверху, который клавиша Reset приводит в порядок. Можно выбрать комплект и цвет, примерить его к размеру своего стола и составить заказ. Лендинг, витрина магазина.">
+<meta name="description" content="Desk Reset: эстетичные комплекты для организации рабочего места. Коврик, лотки и держатели одного цвета, подогнанные друг к другу. Примерьте комплект к своему столу.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1c6c6">
+<meta property="og:title" content="Desk Reset: порядок на столе в одной коробке">
+<meta property="og:description" content="Эстетичные комплекты для организации рабочего места.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#kits">К комплектам</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Desk Reset, наверх"><svg viewBox="0 0 30 24" aria-hidden="true"><rect width="18" height="14" rx="2"/><rect x="21" width="9" height="14" rx="2"/><rect y="17" width="9" height="7" rx="2"/><rect x="12" y="17" width="18" height="7" rx="2"/></svg>Desk Reset</a>
+  <nav aria-label="Разделы">
+    <a href="#kits">Комплекты</a><a href="#inside">Состав</a><a href="#how">Как разложить</a><a href="#faq">Вопросы</a>
+  </nav>
+  <a class="btn small" href="#order">Заказать</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="intro">
+    <h1><span>Порядок на столе </span><span>в одной коробке</span></h1>
+    <div class="side">
+      <p>Desk Reset — эстетичные комплекты для организации рабочего места. Коврик, лотки и держатели одного цвета, подогнанные друг к другу по размеру.</p>
+      <div class="acts">
+        <a class="btn" href="#kits">Выбрать комплект</a>
+        <button class="key" id="reset" type="button"><span>Reset</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="scene"><svg id="desk" viewBox="-90 0 1380 625" role="img" aria-label="Рабочий стол, вид сверху: ноутбук, телефон, ручки и бумаги разложены по предметам комплекта Desk Reset"></svg></div>
+  <div class="under">
+    <p>Цветное — из комплекта. Остальное — ваше.</p>
+    <fieldset class="colors"><legend>Цвет комплекта</legend><div data-colors="hero"></div></fieldset>
+  </div>
+</section>
+
+<section class="kits band" id="kits">
+  <h2>Сколько стола привести в порядок?</h2>
+  <div class="fit">
+    <div class="choose">
+      <div id="kitlist" role="radiogroup" aria-label="Комплект"></div>
+      <a class="btn" href="#order">Заказать <span data-out="kit"></span></a>
+    </div>
+    <div class="try">
+      <svg id="plan" viewBox="-20 -20 1650 920" role="img" aria-label="Комплект на вашем столе в масштабе"></svg>
+      <p id="verdict" aria-live="polite"></p>
+      <div class="sliders">
+        <label for="dw">Ширина вашего стола <output id="dwo"></output><input type="range" id="dw" min="70" max="160" step="5" value="120"></label>
+        <label for="dd">Глубина <output id="ddo"></output><input type="range" id="dd" min="45" max="80" step="5" value="70"></label>
+      </div>
+    </div>
+  </div>
+  <p class="note" data-out="note"></p>
+</section>
+
+<section class="inside band" id="inside">
+  <h2>Каждый комплект больше предыдущего</h2>
+  <div id="groups"></div>
+</section>
+
+<section class="how band" id="how">
+  <h2>Первый раз займёт минут двадцать</h2>
+  <div class="mins" id="mins" aria-hidden="true"></div>
+  <ol>
+    <li style="--n:5"><h3>5 минут: снять всё</h3><p>Уберите со стола каждый предмет и протрите поверхность. Чеки, пустые ручки и чужие зарядки обратно не возвращаются.</p></li>
+    <li style="--n:10"><h3>10 минут: разложить</h3><p>Сначала коврик и крупные лотки, потом мелочи. Ближе к руке то, чем пользуетесь каждый час, дальше то, что нужно раз в день. Место предмета там, где вы его обычно бросаете.</p></li>
+    <li style="--n:5"><h3>5 минут: провода</h3><p>Удлинитель в короб, кабели в держатель на краю стола. Больше не ловите зарядку под столом.</p></li>
+  </ol>
+  <p class="daily">Дальше хватает пары минут вечером: вернуть вещи на свои места.</p>
+</section>
+
+<section class="faq band" id="faq">
+  <h2>Перед заказом</h2>
+  <div id="faqlist"></div>
+</section>
+
+<section class="order band" id="order">
+  <h2>Соберите заказ</h2>
+  <div class="two">
+    <form id="form" novalidate>
+      <fieldset><legend>Комплект</legend><div class="seg" id="okits"></div></fieldset>
+      <fieldset class="colors"><legend>Цвет</legend><div data-colors="order"></div></fieldset>
+      <div class="qty"><span id="ql">Количество</span><div><button type="button" id="minus" aria-label="Меньше">−</button><output id="qty" aria-labelledby="ql">1</output><button type="button" id="plus" aria-label="Больше">+</button></div></div>
+      <label for="name">Имя<input id="name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+      <label for="contact">Телефон, почта или мессенджер<input id="contact" name="contact" aria-describedby="e-contact"><span class="err" id="e-contact"></span></label>
+      <label for="city">Город доставки<input id="city" name="city" autocomplete="address-level2"></label>
+      <label for="comment">Комментарий<textarea id="comment" name="comment" rows="3"></textarea></label>
+      <button class="btn" type="submit">Подготовить письмо</button>
+      <div id="done" hidden tabindex="-1">
+        <h3>Письмо готово, осталось отправить</h3>
+        <p>Откройте его в почте или скопируйте текст и пришлите на <b data-out="email"></b>.</p>
+        <pre id="letter"></pre>
+        <div class="acts"><a class="btn" id="mail" href="#order">Открыть в почте</a><button class="btn line" type="button" id="copy">Скопировать текст</button></div>
+      </div>
+    </form>
+    <aside class="slip" aria-label="Ваш заказ">
+      <svg id="slipart" aria-hidden="true"></svg>
+      <h3><span data-out="kit"></span>, <span data-out="color"></span></h3>
+      <ul id="sliplist"></ul>
+      <p class="total"><span>Итого без доставки</span><b data-out="total"></b></p>
+      <p class="note" data-out="note"></p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="big" href="#top">Desk Reset</a>
+  <div><p>Эстетичные комплекты для организации рабочего места.</p><p><a data-mail href="#order"><span data-out="email"></span></a></p></div>
+  <nav aria-label="Разделы внизу"><a href="#kits">Комплекты</a><a href="#inside">Состав</a><a href="#how">Как разложить</a><a href="#faq">Вопросы</a><a href="#order">Заказ</a></nav>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/items.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
