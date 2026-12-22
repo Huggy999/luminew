@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Luxury Gift Boxes</title>
+<meta name="claude:search" content="Сайт премиальных подарочных коробок с персонализацией. Посетитель вводит имя и сразу видит его тиснением на крышке, выбирает цвет, ленту, фольгу, размер и наполнение, считает тираж для компании и собирает заявку. Крупная нарисованная коробка на цветном фоне. Конструктор подарков, gift box configurator, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Подарочные коробки с именем на крышке: тиснение фольгой, атласная лента, наполнение на выбор. Соберите свою в конструкторе — от одной штуки до корпоративного тиража.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Luxury Gift Boxes — подарочные коробки с именем на крышке">
+<meta property="og:description" content="Введите имя и посмотрите, как оно ляжет на крышку.">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#f3c6cb">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oranienbaum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <a class="logo" href="#main">Luxury Gift Boxes</a>
+  <nav aria-label="Разделы">
+    <a href="#collection">Коллекция</a>
+    <a href="#build">Конструктор</a>
+    <a href="#inside">Из чего сделана</a>
+    <a href="#company">Компаниям</a>
+    <a href="#terms">Сроки</a>
+  </nav>
+  <a class="nav-cta" href="#order">Заказать</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1>Подарочные <br>коробки с&nbsp;именем <br>на&nbsp;крышке</h1>
+  <div class="hero-box" id="hero-box"></div>
+  <form class="hero-form" id="hero-form">
+    <p class="lead">Тиснение фольгой, атласная лента и наполнение на выбор. Делаем от одной коробки.</p>
+    <label class="bigfield" for="hero-name"><span>Чьё имя поставить?</span>
+      <input id="hero-name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+    <fieldset class="chips"><legend class="vh">Цвет коробки</legend><div id="hero-colors"></div></fieldset>
+    <div class="row">
+      <a class="btn" href="#build">Собрать эту коробку</a>
+      <button class="link" type="button" data-toggle="hero">Открыть крышку</button>
+    </div>
+  </form>
+</section>
+
+<section id="collection" class="collection" aria-labelledby="h-col">
+  <header class="band head">
+    <h2 id="h-col">Четыре готовые идеи</h2>
+    <p>Возьмите любую за основу: имя, цвет и содержимое поменяете в конструкторе.</p>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <p class="band note" id="demo-note" hidden>Цены, сроки и состав на сайте примерные.</p>
+</section>
+
+<section id="build" class="build" aria-labelledby="h-build">
+  <div class="stage">
+    <div class="stage-box" id="stage-box"></div>
+    <div class="stage-foot">
+      <p><strong id="price" aria-live="polite"></strong><span id="price-note"></span></p>
+      <button class="link" type="button" data-toggle="stage">Открыть крышку</button>
+    </div>
+  </div>
+  <form class="panel" id="build-form">
+    <h2 id="h-build">Соберите свою</h2>
+    <div class="two">
+      <label class="field" for="b-name"><span>Крупная надпись</span><input id="b-name" maxlength="14" autocomplete="off" spellcheck="false"></label>
+      <label class="field" for="b-sub"><span>Мелкая строка</span><input id="b-sub" maxlength="22" autocomplete="off" placeholder="дата или пожелание"></label>
+    </div>
+    <fieldset><legend>Шрифт</legend><div class="fonts" id="o-font"></div></fieldset>
+    <fieldset><legend>Тиснение <b id="v-foil"></b></legend><div class="sw" id="o-foil"></div></fieldset>
+    <fieldset><legend>Коробка <b id="v-color"></b></legend><div class="sw" id="o-color"></div></fieldset>
+    <fieldset><legend>Лента <b id="v-ribbon"></b></legend><div class="sw" id="o-ribbon"></div></fieldset>
+    <fieldset><legend>Размер</legend><div class="lines" id="o-size"></div></fieldset>
+    <fieldset><legend>Что внутри <b id="v-cap" aria-live="polite"></b></legend><div class="lines" id="o-items"></div></fieldset>
+    <a class="btn" href="#order" data-qty="1">Оформить заявку</a>
+  </form>
+</section>
+
+<section id="inside" class="inside band" aria-labelledby="h-in">
+  <h2 id="h-in">Коробка остаётся, когда подарок уже достали</h2>
+  <div class="layers" id="layers"></div>
+</section>
+
+<section id="company" class="company" aria-labelledby="h-co">
+  <div class="band co-grid">
+    <h2 id="h-co">Каждому сотруднику — коробка с его именем</h2>
+    <div class="co-form">
+      <label class="field" for="co-names"><span>Имена через запятую</span><textarea id="co-names" rows="3" spellcheck="false">Анна, Михаил, Ольга, Тимур, Екатерина, Лев</textarea></label>
+      <label class="field qty" for="co-qty"><span>Сколько коробок</span><input id="co-qty" type="number" inputmode="numeric" min="1" max="5000" value="50"></label>
+    </div>
+    <div class="co-sum">
+      <p class="figure" id="co-each"></p>
+      <p id="co-total"></p>
+      <ul id="co-tiers"></ul>
+      <a class="btn" href="#order" data-qty="corp">Запросить расчёт</a>
+    </div>
+  </div>
+  <div class="parade" id="parade" tabindex="0" role="group" aria-label="Коробки с именами из списка"></div>
+</section>
+
+<section id="terms" class="terms band" aria-labelledby="h-t">
+  <h2 id="h-t"></h2>
+  <ol class="gantt" id="gantt"></ol>
+  <div class="faq">
+    <h3>Частые вопросы</h3>
+    <div>
+      <details open><summary>Можно положить свой подарок?</summary><p>Да. Привезите его или пришлите нам, а в конструкторе отметьте «Свой подарок». Нестандартный предмет измерьте заранее — подберём размер короба.</p></details>
+      <details><summary>Я увижу надпись до изготовления?</summary><p>Да. До тиснения присылаем макет с вашим шрифтом и фольгой. В работу запускаем только после вашего «да».</p></details>
+      <details><summary>Что можно написать на крышке?</summary><p>Крупно — до 14 знаков: имя, фамилию, инициалы. Мелко — до 22 знаков: дату или короткое пожелание. Логотип компании тоже можно, пришлите его в векторе.</p></details>
+      <details><summary>Можно вернуть коробку с именем?</summary><p>Именную вещь другому не продать, поэтому без причины не принимаем. Если ошиблись мы или коробка повредилась в пути, переделаем за свой счёт.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="order band" aria-labelledby="h-o">
+  <div class="order-sum">
+    <h2 id="h-o">Ваша заявка</h2>
+    <div id="order-box"></div>
+    <dl id="order-lines"></dl>
+  </div>
+  <form id="order-form" novalidate>
+    <label class="field" for="f-name"><span>Как к вам обращаться</span><input id="f-name" name="name" autocomplete="name" required><em></em></label>
+    <label class="field" for="f-contact"><span>Телефон, почта или Telegram</span><input id="f-contact" name="contact" autocomplete="tel" required><em></em></label>
+    <label class="field" for="f-date"><span>К какой дате нужна</span><input id="f-date" name="date" type="date"><em id="date-hint"></em></label>
+    <label class="field" for="f-comment"><span>Комментарий</span><textarea id="f-comment" name="comment" rows="3"></textarea></label>
+    <label class="agree" for="f-agree" id="agree" hidden><input type="checkbox" id="f-agree"><span>Согласен на <a id="privacy">обработку персональных данных</a></span></label>
+    <button class="btn" type="submit" id="submit">Отправить заявку</button>
+    <div class="done" id="done" role="status" hidden></div>
+  </form>
+</section>
+</main>
+
+<footer class="foot band">
+  <p class="logo">Luxury Gift Boxes</p>
+  <nav aria-label="Разделы в подвале">
+    <a href="#collection">Коллекция</a><a href="#build">Конструктор</a><a href="#inside">Из чего сделана</a><a href="#company">Компаниям</a><a href="#terms">Сроки и вопросы</a>
+  </nav>
+  <p id="contacts"></p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/box.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
